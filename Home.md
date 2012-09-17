@@ -4,7 +4,7 @@ Support for the SIRI v 1.3 api for real-time transit data, in the form of Plain 
 
 ## Where are these classes used?
 
-This library is used in the [SiriRestClient mobile app](https://github.com/CUTR-at-USF/SiriRestClient/wiki), which is an open-source reference implementation Android app for interacting with the SIRI RESTful APIs (such as the [Metropolitan Transportation Authority (MTA) Bus Time API](http://bustime.mta.info/wiki/Developers/Index), based on the [OneBusAway open-source project](https://github.com/OneBusAway/onebusaway-application-modules/wiki))to retrieve real-time transit data on Android devices.  
+This library is used in the [SiriRestClient mobile app](https://github.com/CUTR-at-USF/SiriRestClient/wiki), which is an open-source reference implementation Android app for interacting with the SIRI RESTful APIs (such as the [Metropolitan Transportation Authority (MTA) Bus Time API](http://bustime.mta.info/wiki/Developers/Index), based on the [OneBusAway open-source project](https://github.com/OneBusAway/onebusaway-application-modules/wiki)) to retrieve real-time transit data on Android devices.  
 
 This library can be used by any Android app that wants to interact with a SIRI RESTful APIs to retrieve real-time transit data.
 
