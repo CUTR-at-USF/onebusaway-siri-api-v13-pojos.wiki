@@ -10,8 +10,22 @@ This library can be used by any Android app that wants to interact with a SIRI R
 
 ## How were these classes generated?
 
-The class files in this project were automatically generated from the SIRI XSD schemas, and then all xml annotations and imports for the java.xml namespace were removed, and all getValue()/setValue() methods were replaced with fromString()/toString() methods. Also, all NaturalLanguageString objects were replaced with normal String values.
+There are two strategies for creating new SIRI POJOs needed for data binding:
 
-## How do I get more info on this project?
+1.  Use tools such as [json gen] (http://jsongen.byingtondesign.com/) to generate POJOs based on SIRI JSON data
+
+2.  Strip the XML annotations and other characteristics that are incompatible with Android from [the SIRI JAXB classes](https://github.com/OneBusAway/onebusaway-siri-api-v13/) to create true POJOs that work on Android.  
+
+When we created these classes, for Option #1 json gen tool didn't seem to be working correctly, so we opted for Option #2 Manual Conversion.
+
+For Option #2, here are the steps used to manually create SIRI POJOs based on a new SIRI spec version:
+
+1.  Generate a new set of JAXB classes from the SIRI XSD schemas (such as the current [SIRI JAXB classes that exist for v1.3](https://github.com/OneBusAway/onebusaway-siri-api-v13/)
+2.  Remove all XML annotations and javax.xml.* imports from all classes
+3.  You'll need to add the classes `DatatypeConstants`, `Duration`, and `XMLConstants` in a new package `uk.org.siri.xml.datatype`.  These can be copied from the [same package in the SIRI v1.3 POJOs](https://github.com/CUTR-at-USF/onebusaway-siri-api-v13-pojos/tree/master/src/uk/org/siri/xml/datatype).
+4.  In all Enumerations, `fromValue()` and `value()` methods were replaced with `fromString()` and `toString()` methods, respectively. See the bottom of [this class](https://github.com/CUTR-at-USF/onebusaway-siri-api-v13-pojos/blob/master/src/uk/org/siri/siri/ServiceConditionEnumeration.java) for an example implementation of the `fromString()` and `toString()` methods.
+5.  All variables with `NaturalLanguageString` object types were changed to `String` datatypes.
+
+## Why was this project created?
 
 See the SiriRestClient Android app ["JSON and XML Parsing Dependencies" wiki page](https://github.com/CUTR-at-USF/SiriRestClient/wiki/JSON-and-XML-Parsing-Dependencies) for a lengthy discussion of why this project was created.
