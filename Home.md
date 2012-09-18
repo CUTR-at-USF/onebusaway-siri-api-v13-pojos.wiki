@@ -22,7 +22,7 @@ For Option #2, here are the steps used to manually create SIRI POJOs based on a 
 
 1.  Generate a new set of JAXB classes from the SIRI XSD schemas (such as the current [SIRI JAXB classes that exist for v1.3](https://github.com/OneBusAway/onebusaway-siri-api-v13/)).
 2.  Remove all XML annotations and javax.xml.* imports from all classes.  The classes should compile in an Android project, so this is a good test to make sure that all incompatible XML annotations are removed.
-3.  You'll need to add the classes `DatatypeConstants`, `Duration`, and `XMLConstants` in a new package `uk.org.siri.xml.datatype`.  These can be copied from the [same package in the SIRI v1.3 POJOs](https://github.com/CUTR-at-USF/onebusaway-siri-api-v13-pojos/tree/master/src/uk/org/siri/xml/datatype).
+3.  You'll need to add the classes `DatatypeConstants`, `Duration`, and `XMLConstants` in a new package `uk.org.siri.xml.datatype`.  These can be copied from the [same package in the SIRI v1.3 POJOs](https://github.com/CUTR-at-USF/onebusaway-siri-api-v13-pojos/tree/master/src/uk/org/siri/xml/datatype).  In the SIRI objects that depend on these XML classes, you'll need to add imports to these classes.
 4.  In all Enumerations, `fromValue()` and `value()` methods were replaced with `fromString()` and `toString()` methods, respectively. See the bottom of [this class](https://github.com/CUTR-at-USF/onebusaway-siri-api-v13-pojos/blob/master/src/uk/org/siri/siri/ServiceConditionEnumeration.java) for an example implementation of the `fromString()` and `toString()` methods.
 5.  All variables with `NaturalLanguageString` object types were changed to `String` datatypes.
 
