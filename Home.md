@@ -35,7 +35,18 @@ public List<AffectedStopPoint> getAffectedStopPoint() {
 			return this.affectedStopPoint;
 		}
 ~~~
-... these methods were deleted and the normal getter/setter auto-generated methods from Ecilpse were inserted.
+... these methods were deleted and the normal getter/setter auto-generated methods from Ecilpse were inserted:
+
+~~~
+public List<AffectedStopPoint> getAffectedStopPoint() {
+			return affectedStopPoint;
+		}
+		
+		public void setAffectedStopPoint(
+				List<AffectedStopPoint> affectedStopPoint) {
+			this.affectedStopPoint = affectedStopPoint;
+		}
+~~~
 
 It should be noted that enough of the SIRI v1.3 JAXB classes were converted to POJOs in this project so they worked properly with the [MTA Bus Time API](http://bustime.mta.info/wiki/Developers/SIRIIntro) in Sept. 2012.  However, since MTA Bus Time doesn't implement the complete SIRI spec, there may still be some classes in this POJO project that require some modifications to work fully with Jackson data binding.  To see what classes are confirmed to work with Jackson data binding on Android, see the [SiriUtils code in the SiriRestClient project that loops through and prints out info retrieved from the MTA Bus Time API](https://github.com/CUTR-at-USF/SiriRestClient/blob/master/src/edu/usf/cutr/siri/android/util/SiriUtils.java#L99).
 
