@@ -25,6 +25,17 @@ For Option #2, here are the steps used to manually create SIRI POJOs based on a 
 3.  You'll need to add the classes `DatatypeConstants`, `Duration`, and `XMLConstants` in a new package `uk.org.siri.xml.datatype`.  These can be copied from the [same package in the SIRI v1.3 POJOs](https://github.com/CUTR-at-USF/onebusaway-siri-api-v13-pojos/tree/master/src/uk/org/siri/xml/datatype).  In the SIRI objects that depend on these XML classes, you'll need to add imports to these classes.
 4.  In all Enumerations, `fromValue()` and `value()` methods were replaced with `fromString()` and `toString()` methods, respectively. See the bottom of [this class](https://github.com/CUTR-at-USF/onebusaway-siri-api-v13-pojos/blob/master/src/uk/org/siri/siri/ServiceConditionEnumeration.java) for an example implementation of the `fromString()` and `toString()` methods.
 5.  All variables with `NaturalLanguageString` object types were changed to `String` datatypes.
+6.  For all inner classes that have the following format for a getter:
+
+~~~
+public List<AffectedStopPoint> getAffectedStopPoint() {
+			if (affectedStopPoint == null) {
+				affectedStopPoint = new ArrayList<AffectedStopPoint>();
+			}
+			return this.affectedStopPoint;
+		}
+~~~
+... these methods were deleted and the normal getter/setter auto-generated methods from Ecilpse were inserted.
 
 It should be noted that enough of the SIRI v1.3 JAXB classes were converted to POJOs in this project so they worked properly with the [MTA Bus Time API](http://bustime.mta.info/wiki/Developers/SIRIIntro) in Sept. 2012.  However, since MTA Bus Time doesn't implement the complete SIRI spec, there may still be some classes in this POJO project that require some modifications to work fully with Jackson data binding.  To see what classes are confirmed to work with Jackson data binding on Android, see the [SiriUtils code in the SiriRestClient project that loops through and prints out info retrieved from the MTA Bus Time API](https://github.com/CUTR-at-USF/SiriRestClient/blob/master/src/edu/usf/cutr/siri/android/util/SiriUtils.java#L99).
 
