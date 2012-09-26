@@ -46,7 +46,8 @@ public List<AffectedStopPoint> getAffectedStopPoint() {
 			this.affectedStopPoint = affectedStopPoint;
 		}
 ~~~
-7. [NaturalLanguageString](https://github.com/CUTR-at-USF/onebusaway-siri-api-v13-pojos/blob/master/src/uk/org/siri/siri/NaturalLanguageString.java) and [DefaultedText](https://github.com/CUTR-at-USF/onebusaway-siri-api-v13-pojos/blob/master/src/uk/org/siri/siri/DefaultedText.java) should be modified to include new constructor and toString methods (as shown in the above links) so that they can be constructed from single Strings for JSON parsing.  This is important because the XML for fields PtSituationElement.Summary and PtSituationElement.Description includes a `xml:lang` attribute:
+
+6. [NaturalLanguageString](https://github.com/CUTR-at-USF/onebusaway-siri-api-v13-pojos/blob/master/src/uk/org/siri/siri/NaturalLanguageString.java) and [DefaultedText](https://github.com/CUTR-at-USF/onebusaway-siri-api-v13-pojos/blob/master/src/uk/org/siri/siri/DefaultedText.java) should be modified to include new constructor and toString methods (as shown in the above links) so that they can be constructed from single Strings for JSON parsing.  This is important because the XML for fields PtSituationElement.Summary and PtSituationElement.Description includes a `xml:lang` attribute:
 
 ~~~  
 <Summary xml:lang="EN">b/d 1:00pm until f/n. local and express buses run w/delays &amp; detours. POTUS visit in MANH. Allow additional travel time Details at www.mta.info</Summary>
@@ -59,6 +60,7 @@ where the JSON looks like a single string:
 ~~~
 
 If other XML definitions for other variables include the `xml:lang` field, these variables must also remain of type NaturalLanguageString.
+
 7.  All variables with `NaturalLanguageString` object types were changed to `String` datatypes, with the exception of PtSituationElement.Summary and PtSituationElement.Description (see #6 above).  This can only happen for variables whose XML elements don't contain the `xml:lang` field.
 
 It should be noted that enough of the SIRI v1.3 JAXB classes were converted to POJOs in this project so they worked properly with the [MTA Bus Time API](http://bustime.mta.info/wiki/Developers/SIRIIntro) in Sept. 2012.  However, since MTA Bus Time doesn't implement the complete SIRI spec, there may still be some classes in this POJO project that require some modifications to work fully with Jackson data binding.  To see what classes are confirmed to work with Jackson data binding on Android, see the [SiriUtils code in the SiriRestClient project that loops through and prints out info retrieved from the MTA Bus Time API](https://github.com/CUTR-at-USF/SiriRestClient/blob/master/src/edu/usf/cutr/siri/android/util/SiriUtils.java#L99).
