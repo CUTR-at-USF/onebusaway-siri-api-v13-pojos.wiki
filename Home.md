@@ -24,8 +24,7 @@ For Option #2, here are the steps used to manually create SIRI POJOs based on a 
 2.  Remove all XML annotations and javax.xml.* imports from all classes.  The classes should compile in an Android project, so this is a good test to make sure that all incompatible XML annotations are removed.
 3.  You'll need to add the classes `DatatypeConstants`, `Duration`, and `XMLConstants` in a new package `uk.org.siri.xml.datatype`.  These can be copied from the [same package in the SIRI v1.3 POJOs](https://github.com/CUTR-at-USF/onebusaway-siri-api-v13-pojos/tree/master/src/uk/org/siri/xml/datatype).  In the SIRI objects that depend on these XML classes, you'll need to add imports to these classes.
 4.  In all Enumerations, `fromValue()` and `value()` methods were replaced with `fromString()` and `toString()` methods, respectively. See the bottom of [this class](https://github.com/CUTR-at-USF/onebusaway-siri-api-v13-pojos/blob/master/src/uk/org/siri/siri/ServiceConditionEnumeration.java) for an example implementation of the `fromString()` and `toString()` methods.
-5.  All variables with `NaturalLanguageString` object types were changed to `String` datatypes.
-6.  For all classes that have the following format for a getter:
+5.  For all classes that have the following format for a getter:
 
 ~~~
 public List<AffectedStopPoint> getAffectedStopPoint() {
@@ -47,6 +46,20 @@ public List<AffectedStopPoint> getAffectedStopPoint() {
 			this.affectedStopPoint = affectedStopPoint;
 		}
 ~~~
+7. [NaturalLanguageString](https://github.com/CUTR-at-USF/onebusaway-siri-api-v13-pojos/blob/master/src/uk/org/siri/siri/NaturalLanguageString.java) and [DefaultedText](https://github.com/CUTR-at-USF/onebusaway-siri-api-v13-pojos/blob/master/src/uk/org/siri/siri/DefaultedText.java) should be modified to include new constructor and toString methods (as shown in the above links) so that they can be constructed from single Strings for JSON parsing.  This is important because the XML for fields PtSituationElement.Summary and PtSituationElement.Description includes a `xml:lang` attribute:
+
+~~~  
+<Summary xml:lang="EN">b/d 1:00pm until f/n. local and express buses run w/delays &amp; detours. POTUS visit in MANH. Allow additional travel time Details at www.mta.info</Summary>
+~~~
+
+where the JSON looks like a single string:
+
+~~~
+“Summary” : ”b/d 1:00pm until f/n. local and express buses run w/delays & detours. POTUS visit in MANH. Allow additional travel time Details at www.mta.info”
+~~~
+
+If other XML definitions for other variables include the `xml:lang` field, these variables must also remain of type NaturalLanguageString.
+7.  All variables with `NaturalLanguageString` object types were changed to `String` datatypes, with the exception of PtSituationElement.Summary and PtSituationElement.Description (see #6 above).  This can only happen for variables whose XML elements don't contain the `xml:lang` field.
 
 It should be noted that enough of the SIRI v1.3 JAXB classes were converted to POJOs in this project so they worked properly with the [MTA Bus Time API](http://bustime.mta.info/wiki/Developers/SIRIIntro) in Sept. 2012.  However, since MTA Bus Time doesn't implement the complete SIRI spec, there may still be some classes in this POJO project that require some modifications to work fully with Jackson data binding.  To see what classes are confirmed to work with Jackson data binding on Android, see the [SiriUtils code in the SiriRestClient project that loops through and prints out info retrieved from the MTA Bus Time API](https://github.com/CUTR-at-USF/SiriRestClient/blob/master/src/edu/usf/cutr/siri/android/util/SiriUtils.java#L99).
 
