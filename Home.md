@@ -8,6 +8,29 @@ This library is used in the [SiriRestClient mobile app](https://github.com/CUTR-
 
 This library can be used by any Android app that wants to interact with a SIRI RESTful APIs to retrieve real-time transit data.
 
+## How do I use these classes?
+
+These classes are available via Maven.  Please add the below to your pom.xml to add this project to your dependencies:
+
+~~~
+<!-- SIRI POJOs -->
+<dependencies>
+    <dependency>
+        <artifactId>onebusaway-siri-api-v13-pojos</artifactId>            
+        <groupId>edu.usf.cutr.siri</groupId>
+        <version>1.0.0</version>
+    </dependency>
+</dependencies>
+
+<!-- CUTR onebusaway-siri-api-v13-pojos RELEASES repository -->
+<repositories>          
+    <repository>
+        <id>cutr-releases</id>
+        <url>https://github.com/CUTR-at-USF/cutr-mvn-repo/raw/master/releases</url>
+    </repository>  
+</repositories>
+~~~
+
 ## How were these classes generated?
 
 There are two strategies for creating new SIRI POJOs needed for data binding:
