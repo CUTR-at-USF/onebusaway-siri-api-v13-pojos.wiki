@@ -68,3 +68,16 @@ It should be noted that enough of the SIRI v1.3 JAXB classes were converted to P
 ## Why was this project created?
 
 See the SiriRestClient Android app ["JSON and XML Parsing Dependencies" wiki page](https://github.com/CUTR-at-USF/SiriRestClient/wiki/JSON-and-XML-Parsing-Dependencies) for a lengthy discussion of why this project was created.
+
+## CUTR Release Process
+
+We've set up a repository to hold the artifacts from this project as a Gihub project - [cutr-mvn-repo](https://github.com/CUTR-at-USF/cutr-mvn-repo).
+
+At CUTR, we should run the following at the command-line to create a new artifact:
+~~~
+mvn -DaltDeploymentRepository=cutr-snapshots::default::file:"/Git Projects/cutr-mvn-repo/snapshots" clean deploy
+~~~
+
+Then commit using Git and push new artifacts to Github.
+
+Note that the "snapshots" in the command-line should be replaced with "releases" for release versions.
