@@ -12,7 +12,7 @@ This library can be used by any Android app that wants to interact with a SIRI R
 
 ## How do I use these classes?
 
-These classes are available via Maven.  Please add the below to your pom.xml to add this project to your dependencies:
+These classes are available via Maven from the CUTR Maven Repository.  Please add the below to your pom.xml to add this project to your dependencies:
 
 ~~~
 <!-- SIRI POJOs -->
