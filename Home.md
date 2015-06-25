@@ -36,7 +36,7 @@ These classes are available via Maven from the CUTR Maven Repository.  Please ad
 If you're using Gradle, your `build.gradle` would look something like this:
 
 ~~~
-    buildscript {
+buildscript {
 	repositories {
 		mavenCentral()
 	}
