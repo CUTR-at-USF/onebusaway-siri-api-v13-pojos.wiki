@@ -138,7 +138,7 @@ It should be noted that enough of the SIRI v1.3 JAXB classes were converted to P
 
 ## Why was this project created?
 
-See the SiriRestClient Android app ["JSON and XML Parsing Dependencies" wiki page](https://github.com/CUTR-at-USF/SiriRestClient/wiki/JSON-and-XML-Parsing-Dependencies) for a lengthy discussion of why this project was created.
+See the SiriRestClient Android app ["JSON and XML Parsing Dependencies" wiki page](https://github.com/CUTR-at-USF/SiriRestClient/wiki/Parsing-JSON-and-XML-on-Android) for a lengthy discussion of why this project was created.
 
 ## CUTR Release Process
 
