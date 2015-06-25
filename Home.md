@@ -33,6 +33,52 @@ These classes are available via Maven from the CUTR Maven Repository.  Please ad
 </repositories>
 ~~~
 
+If you're using Gradle, your `build.gradle` would look something like this:
+
+~~~
+    buildscript {
+	repositories {
+		mavenCentral()
+	}
+	dependencies {
+		classpath 'com.android.tools.build:gradle:0.9.+'
+	}
+}
+apply plugin: 'android'
+
+repositories {
+	mavenCentral()
+	maven {
+		// CUTR SNAPSHOTs
+		url "https://github.com/CUTR-at-USF/cutr-mvn-repo/raw/master/snapshots"
+	}
+	maven {
+		// CUTR Releases
+		url "https://github.com/CUTR-at-USF/cutr-mvn-repo/raw/master/releases"
+	}
+}
+
+android {
+	compileSdkVersion 19
+	buildToolsVersion "19.0.1"
+	...
+}
+
+dependencies {
+	...
+	// Normal Jackson libraries
+	compile 'com.fasterxml.jackson.core:jackson-core:2.1.2'
+	compile 'com.fasterxml.jackson.core:jackson-annotations:2.1.2'
+	compile 'com.fasterxml.jackson.core:jackson-databind:2.1.2'
+	// Repackaged XML-specific libraries
+	compile 'edu.usf.cutr.android.xml:jackson-dataformat-xml-android:2.1.2'
+	compile 'edu.usf.cutr.android.xml:stax2-api-android:3.1.1'
+	compile 'edu.usf.cutr.android.xml:stax-api-android:1.0-2'
+	compile 'edu.usf.cutr.android.xml:aalto-xml-android:0.9.8'
+	...       
+}
+~~~
+
 ## How were these classes generated?
 
 There are two strategies for creating new SIRI POJOs needed for data binding:
