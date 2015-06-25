@@ -91,7 +91,7 @@ When we created these classes, for Option #1 json gen tool didn't seem to be wor
 
 ### High level summary
 
-See [this StackOverFlow post](http://stackoverflow.com/a/13077912/937715) for a high-level summary of the process.
+See [this StackOverFlow post](http://stackoverflow.com/a/13077912/937715) for a high-level summary of the process for Option #2.
 
 ### Details
 
