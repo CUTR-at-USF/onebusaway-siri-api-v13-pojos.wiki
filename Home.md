@@ -89,6 +89,12 @@ There are two strategies for creating new SIRI POJOs needed for data binding:
 
 When we created these classes, for Option #1 json gen tool didn't seem to be working correctly, so we opted for Option #2 Manual Conversion.
 
+### High level summary
+
+See [this StackOverFlow post](http://stackoverflow.com/a/13077912/937715) for a high-level summary of the process.
+
+### Details
+
 For Option #2, here are the steps used to manually create SIRI POJOs based on a new SIRI spec version:
 
 1.  Generate a new set of JAXB classes from the SIRI XSD schemas (such as the current [SIRI JAXB classes that exist for v1.3](https://github.com/OneBusAway/onebusaway-siri-api-v13/)).
